@@ -1,0 +1,68 @@
+name: Bug 报告
+description: 转换结果不对、报错、或自检不通过时使用
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量把下面几项填全，缺一项通常无法复现。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 期望的结果是什么？实际发生了什么？
+      placeholder: 期望 h2 带序号，实际没有序号且目录为空。
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: 运行命令
+      description: 完整命令，含所有参数
+      placeholder: python scripts/wechat_publish.py article.md --theme ink --formats html,zhihu
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 源文件（可脱敏）
+      description: 保留结构即可：front matter、标题层级、callout、表格、图片
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 自检报告 / 终端输出
+      description: check_report.json 的内容，或完整报错
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python 版本
+      placeholder: "3.11.5"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已按 README 的安装步骤装好依赖
+          required: true
+        - label: 已确认最新 main 分支仍有此问题
+          required: false

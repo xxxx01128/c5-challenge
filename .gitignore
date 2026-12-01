@@ -1,0 +1,48 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---- 虚拟环境 ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- 测试与运行产物 ----
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+tests/_tmp/
+tests/eval_report.md
+**/check_report.json
+**/_wechat.html
+**/*_zhihu.md
+**/*_plain.txt
+examples/_out/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 项目输出（保持仓库干净，示例输出除外） ----
+out/
+drafts/_output/
+*.log
+
+# ---- 敏感信息 ----
+.env
+.env.*
+!.env.example

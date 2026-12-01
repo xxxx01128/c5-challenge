@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>排版这件事，我交给一条命令了</title>
+</head>
+<body style="max-width:640px; margin:0 auto; padding:24px 20px 60px; background-color:#FFFFFF; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;">
+<p style="font-size:24px; font-weight:bold; line-height:1.45; color:#14261F; margin:0 0 10px 0; text-align:left;">排版这件事，我交给一条命令了</p>
+<p style="font-size:13px; color:#87968F; line-height:1.8; margin:0 0 18px 0;">刘衡慧 · 2026-12-02</p>
+<p style="background-color:#EDF7F2; border-left:3px solid #2D8C6B; padding:14px 16px; margin:0 0 22px 0; font-size:15px; line-height:1.8; color:#37423D;"><span style="font-weight:bold; color:#2D8C6B;">摘要　</span>这份文档既是示例输入，也是这个仓库的自述：写完 Markdown，一条命令就能得到能贴进公众号的排版。</p>
+<p style="background-color:#FAFAFA; border:1px solid #ECECEC; padding:14px 16px; margin:0 0 24px 0;"><span style="font-size:14px; font-weight:bold; color:#2D8C6B; margin:0 0 8px 0; letter-spacing:0.05em;">本文目录</span><br/><span style="font-size:14px; line-height:2; color:#37423D; margin:0;">01　为什么写这个工具</span><br/><span style="font-size:14px; line-height:2; color:#37423D; margin:0;">02　它能做什么</span><br/><span style="font-size:14px; line-height:2; color:#37423D; margin:0;">03　三个使用场景</span><br/><span style="font-size:14px; line-height:2; color:#37423D; margin:0;">04　它还缺什么</span></p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#1B6E52; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #2D8C6B;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">01</span>为什么写这个工具</h2>
+<p style="font-size:16px; line-height:1.85; color:#37423D; margin:14px 0; letter-spacing:0.02em;">写完一篇两千字的长文，真正花时间的不是写，是排版：标题层级要重设、行距要逐段调、代码块要截图、图片在手机上还溢出。一次三十分钟，下一篇再来一遍。</p>
+<p style="background-color:#EEF3FF; border-left:3px solid #2F6FED; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#2F6FED; font-size:15px;">📘 一句话结论</span><br/>排版是确定的机械劳动，应该由程序做，不该由人做。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#1B6E52; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #2D8C6B;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">02</span>它能做什么</h2>
+<p style="font-size:16px; line-height:1.85; color:#37423D; margin:14px 0; letter-spacing:0.02em;">一条命令把 Markdown 或 Word 转成公众号能直接粘贴的 HTML，样式全部内联，禁用标签清掉，图片统一 <span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">max-width:100%</span>。</p>
+<p style="background-color:#ECFAF1; border-left:3px solid #1B9A59; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#1B9A59; font-size:15px;">🔧 换风格只要改一个词</span><br/>--theme 后面从 ink 换成 sunrise 或 blossom，配色整套跟着变，不用改代码。</p>
+<h3 style="font-size:17px; font-weight:bold; line-height:1.6; color:#1B4332; margin:22px 0 8px 0;">支持的输入</h3>
+<table style="border-collapse:collapse; width:100%; margin:18px 0; font-size:14px;">
+
+<tr>
+<th style="background-color:#EDF7F2; color:#14261F; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">格式</th>
+<th style="background-color:#EDF7F2; color:#14261F; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">处理方式</th>
+<th style="background-color:#EDF7F2; color:#14261F; font-weight:bold; padding:9px 10px; text-align:left; border:1px solid #E6E6E6;">备注</th>
+</tr>
+
+
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.md</span></td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;">解析为 HTML 后重排样式</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;">支持 front matter</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.docx</span></td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;">读取标题、加粗、列表、表格</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;">适合直接用 Word 写稿的人</td>
+</tr>
+<tr>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;"><span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">.txt</span></td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;">按段落切分</td>
+<td style="padding:9px 10px; border:1px solid #E6E6E6; color:#37423D; line-height:1.7;">最省事的兜底</td>
+</tr>
+
+</table>
+<h3 style="font-size:17px; font-weight:bold; line-height:1.6; color:#1B4332; margin:22px 0 8px 0;">一段代码</h3>
+<p style="font-size:16px; line-height:1.85; color:#37423D; margin:14px 0; letter-spacing:0.02em;">代码块会被转成等宽字体 + 浅色底，粘贴后不会变成一片白：</p>
+<p style="background-color:#F2F7F4; color:#333333; font-size:13.5px; line-height:1.75; padding:14px 16px; margin:16px 0; border-radius:4px; overflow-x:auto; font-family:Menlo,Consolas,monospace;">def hello(name: str) -&gt; str:<br/>    return f"你好，{name}"</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#1B6E52; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #2D8C6B;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">03</span>三个使用场景</h2>
+<ol style="margin:14px 0; padding-left:24px;">
+<li style="font-size:16px; line-height:1.85; color:#37423D; margin:6px 0;"><span style="font-weight:bold; color:#1B6E52;">个人号周更</span>：Markdown 存档 + 一条命令出稿，历史文章随时可重排。</li>
+<li style="font-size:16px; line-height:1.85; color:#37423D; margin:6px 0;"><span style="font-weight:bold; color:#1B6E52;">多平台分发</span>：同一份源稿同时出公众号 HTML、知乎 Markdown、纯文本。</li>
+<li style="font-size:16px; line-height:1.85; color:#37423D; margin:6px 0;"><span style="font-weight:bold; color:#1B6E52;">Agent 流水线</span>：<span style="background-color:#F3F3F3; color:#B4453A; font-size:14px; padding:2px 5px; border-radius:3px; font-family:Menlo,Consolas,monospace;">--strict</span> 把自检结果变成退出码，失败能被上游捕获。</li>
+</ol>
+<p style="background-color:#FFF4EC; border-left:3px solid #C2410C; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#C2410C; font-size:15px;">⚠️ 一个必须知道的限制</span><br/>公众号不接收 data: 协议的图片。本地图片会被内嵌以便预览，但粘贴进编辑器后仍需在素材库重新上传。</p>
+<h2 style="font-size:20px; font-weight:bold; line-height:1.5; color:#1B6E52; margin:30px 0 12px 0; padding-left:10px; border-left:4px solid #2D8C6B;"><span style="color:#B9BEC4; font-size:15px; font-weight:normal; margin-right:6px;">04</span>它还缺什么</h2>
+<ul style="margin:14px 0; padding-left:24px;">
+<li style="font-size:16px; line-height:1.85; color:#37423D; margin:6px 0;">不能自动发布（需要公众号管理员登录，属于账号持有者的操作）</li>
+<li style="font-size:16px; line-height:1.85; color:#37423D; margin:6px 0;">不支持自定义 CSS 变量（公众号本身也不支持）</li>
+<li style="font-size:16px; line-height:1.85; color:#37423D; margin:6px 0;">主题只有四套，欢迎提 PR 加第五套</li>
+</ul>
+<p style="background-color:#F5F0FF; border-left:3px solid #7C3AED; border-radius:4px; padding:14px 16px; margin:18px 0; font-size:15px; line-height:1.85; color:#333333;"><span style="font-weight:bold; color:#7C3AED; font-size:15px;">💬 摘录</span><br/>工具的价值不在于它多完整，而在于它把一件重复的事彻底接管了。</p>
+<p style="font-size:13px; color:#87968F; line-height:1.8; margin:32px 0 0 0; padding-top:14px; border-top:1px solid #ECECEC;">© 2026 刘衡慧　本文由 wechat-publisher-pro 技能生成，转载请注明作者与出处。</p>
+</body>
+</html>

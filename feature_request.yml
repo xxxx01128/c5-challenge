@@ -1,0 +1,51 @@
+name: 功能建议
+description: 新主题、新格式、新规则或使用场景建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先说清**使用场景**，再说希望加什么。只写"希望加一个 --xxx 参数"通常无法判断该不该做。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 谁、在什么情况下、遇到什么不便
+      placeholder: 每周要转 5 篇校园通知，现在只能一篇篇跑，希望支持 glob。
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 建议类型
+      options:
+        - 新主题（配色/排版风格）
+        - 新输出格式（知乎/头条/小红书…）
+        - 排版规则修正
+        - 命令行参数 / 批量能力
+        - 文档与示例
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望的方案
+      description: 命令长什么样、输出长什么样；如果有替代方案也写一下
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现在怎么绕过这个限制
+      description: 目前用什么临时办法解决
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: 是否愿意自己提 PR
+      options:
+        - label: 愿意，我已经看过 CONTRIBUTING.md
+          required: false
